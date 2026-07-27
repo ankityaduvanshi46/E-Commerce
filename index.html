@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Yaduvanshi Groups | Secure Access</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #0a0a0f;
+      --line: rgba(255,255,255,0.06);
+      --violet: #a855f7;
+      --blue: #3b82f6;
+      --text: #fafafa;
+      --dim: #71717a;
+      --red: #ef4444;
+      --green: #22c55e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 100% 80% at 50% -30%, rgba(168,85,247,0.2) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 50% at 100% 50%, rgba(59,130,246,0.12) 0%, transparent 40%),
+        radial-gradient(ellipse 50% 40% at 0% 80%, rgba(168,85,247,0.1) 0%, transparent 40%),
+        #000;
+      animation: auroraPulse 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraPulse {
+      0% { filter: brightness(1) hue-rotate(0deg); }
+      100% { filter: brightness(1.15) hue-rotate(15deg); }
+    }
+
+    .lines {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 70px 70px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 10%, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, #000 10%, transparent 70%);
+      pointer-events: none;
+      animation: gridMove 50s linear infinite;
+    }
+
+    @keyframes gridMove {
+      to { background-position: 70px 70px; }
+    }
+
+    #dots {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      z-index: 1;
+      pointer-events: none;
+      animation: orbFloat 18s ease-in-out infinite;
+    }
+    .orb-1 { width: 400px; height: 400px; background: #a855f7; top: -120px; left: -100px; }
+    .orb-2 { width: 350px; height: 350px; background: #3b82f6; bottom: -100px; right: -80px; animation-delay: -9s; }
+    .orb-3 { width: 200px; height: 200px; background: #c084fc; top: 50%; left: 55%; opacity: 0.12; animation-delay: -4s; }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0,0) scale(1); }
+      33% { transform: translate(40px,-30px) scale(1.08); }
+      66% { transform: translate(-25px,25px) scale(0.95); }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 10;
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      animation: cardIn 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
+      opacity: 0;
+      transform: translateY(28px) scale(0.97);
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6), 0 0 60px rgba(168,85,247,0.08);
+    }
+
+    @keyframes cardIn {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--violet), var(--blue), var(--violet));
+      background-size: 100% 200%;
+      animation: accentFlow 3s linear infinite;
+      border-radius: 3px 0 0 3px;
+    }
+
+    @keyframes accentFlow {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 0% 200%; }
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+      animation: cardShine 5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes cardShine {
+      0% { left: -100%; }
+      40%, 100% { left: 150%; }
+    }
+
+    .inner { padding: 2.5rem 2rem; position: relative; z-index: 2; }
+
+    .header { margin-bottom: 2rem; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--violet);
+      margin-bottom: 0.8rem;
+      animation: fadeUp 0.5s 0.2s both;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--violet);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--violet);
+      animation: blink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.3; transform: scale(0.7); }
+    }
+
+    .header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.4rem;
+      animation: fadeUp 0.5s 0.3s both;
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      color: var(--dim);
+      animation: fadeUp 0.5s 0.4s both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .row {
+      margin-bottom: 1.15rem;
+      animation: fadeUp 0.5s both;
+    }
+    .row:nth-child(1) { animation-delay: 0.5s; }
+    .row:nth-child(2) { animation-delay: 0.6s; }
+
+    .row label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 0.4rem;
+      transition: color 0.3s;
+    }
+
+    .row:focus-within label { color: var(--violet); }
+
+    .box { position: relative; }
+
+    .box input {
+      width: 100%;
+      padding: 0.9rem 1rem 0.9rem 2.8rem;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    .box input::placeholder { color: #3f3f46; }
+
+    .box input:focus {
+      border-color: rgba(168,85,247,0.5);
+      background: rgba(168,85,247,0.06);
+      box-shadow: 0 0 0 3px rgba(168,85,247,0.12);
+      transform: scale(1.01);
+    }
+
+    .box .icon {
+      position: absolute;
+      left: 0.95rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      opacity: 0.35;
+      transition: all 0.3s;
+      pointer-events: none;
+    }
+
+    .box:focus-within .icon {
+      opacity: 1;
+      transform: translateY(-50%) scale(1.15);
+      filter: drop-shadow(0 0 6px rgba(168,85,247,0.6));
+    }
+
+    .cta {
+      width: 100%;
+      margin-top: 0.6rem;
+      padding: 0.95rem;
+      border: none;
+      border-radius: 10px;
+      background: #fff;
+      color: #000;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.3s;
+      animation: fadeUp 0.5s 0.7s both;
+    }
+
+    .cta::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 50%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent);
+      animation: btnShine 3.5s ease-in-out infinite;
+    }
+
+    @keyframes btnShine {
+      0% { left: -100%; }
+      40%, 100% { left: 150%; }
+    }
+
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(255,255,255,0.15);
+    }
+
+    .cta:active { transform: translateY(0); }
+
+    .cta.loading { pointer-events: none; color: transparent; }
+    .cta.loading::before { display: none; }
+
+    .cta.loading::after {
+      content: '';
+      position: absolute;
+      width: 20px; height: 20px;
+      border: 2.5px solid #000;
+      border-top-color: transparent;
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      margin: -10px 0 0 -10px;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .meta {
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: var(--dim);
+      letter-spacing: 0.04em;
+      animation: fadeUp 0.5s 0.85s both;
+    }
+
+    .meta b { color: var(--violet); font-weight: 600; }
+
+    .card.shake {
+      animation: shake 0.5s cubic-bezier(0.36,0.07,0.19,0.97) both;
+    }
+
+    @keyframes shake {
+      10%,90% { transform: translateX(-3px); }
+      20%,80% { transform: translateX(6px); }
+      30%,50%,70% { transform: translateX(-7px); }
+      40%,60% { transform: translateX(7px); }
+    }
+
+    .deny {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0,0,0,0.93);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.35s;
+    }
+
+    .deny.on { opacity: 1; visibility: visible; }
+
+    .deny span {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.5rem, 5vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--red);
+      text-shadow: 0 0 40px rgba(239,68,68,0.45);
+      animation: denyPop 0.45s cubic-bezier(0.34,1.5,0.64,1) both;
+    }
+
+    @keyframes denyPop {
+      0% { opacity: 0; transform: scale(0.6) rotate(-3deg); }
+      70% { transform: scale(1.06) rotate(1deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0); }
+    }
+
+    @media (min-width: 1400px) {
+      .card { max-width: 440px; }
+      .inner { padding: 3rem 2.5rem; }
+      .header h1 { font-size: 2.1rem; }
+    }
+
+    @media (max-width: 480px) {
+      .stage { padding: 1rem; }
+      .inner { padding: 2rem 1.4rem; }
+      .header h1 { font-size: 1.55rem; }
+      .box input { font-size: 16px; }
+    }
+
+    @media (max-height: 500px) and (orientation: landscape) {
+      .stage { padding: 0.5rem; }
+      .inner { padding: 1.2rem 1.5rem; }
+      .header { margin-bottom: 1rem; }
+      .header p { display: none; }
+      .row { margin-bottom: 0.7rem; }
+      .meta { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora"></div>
+  <div class="lines"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <canvas id="dots"></canvas>
+
+  <div class="stage">
+    <div class="card" id="card">
+      <div class="inner">
+        <div class="header">
+          <div class="eyebrow">Yaduvanshi Groups</div>
+          <h1>Secure Access</h1>
+          <p>Enter credentials to continue</p>
+        </div>
+
+        <form id="form" autocomplete="off">
+          <div class="row">
+            <label>Username</label>
+            <div class="box">
+              <span class="icon">◉</span>
+              <input type="text" id="user" placeholder="admin" required spellcheck="false">
+            </div>
+          </div>
+
+          <div class="row">
+            <label>Password</label>
+            <div class="box">
+              <span class="icon">◈</span>
+              <input type="password" id="pass" placeholder="••••••••" required>
+            </div>
+          </div>
+
+          <button type="submit" class="cta" id="btn">SIGN IN</button>
+        </form>
+
+        <div class="meta">
+          <span>Protected System</span>
+          <b>YG-SEC</b>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="deny" id="deny">
+    <span>Access Denied</span>
+  </div>
+
+  <!-- Wrong password sound -->
+  <audio id="fail" preload="auto">
+    <source src="fahhhhh.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Success sound (plays before redirect) -->
+  <audio id="success" preload="auto">
+    <source src="Voicy_At%20Your%20Service%20Sir.mp3" type="audio/mpeg">
+    <source src="Voicy_At Your Service Sir.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const canvas = document.getElementById('dots');
+    const ctx = canvas.getContext('2d');
+    let dots = [], w, h, mouse = { x: null, y: null };
+
+    function size() {
+      w = canvas.width = innerWidth;
+      h = canvas.height = innerHeight;
+    }
+    addEventListener('resize', size);
+    size();
+
+    addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+    class Dot {
+      constructor() { this.reset(true); }
+      reset(first) {
+        this.x = Math.random() * w;
+        this.y = first ? Math.random() * h : (Math.random() > 0.5 ? -15 : h + 15);
+        this.r = Math.random() * 2 + 0.5;
+        this.base = this.r;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = (Math.random() - 0.5) * 0.5;
+        this.a = Math.random() * 0.4 + 0.15;
+        this.da = (Math.random() * 0.005 + 0.002) * (Math.random() > 0.5 ? 1 : -1);
+      }
+      step() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.a += this.da;
+        if (this.a > 0.55 || this.a < 0.1) this.da *= -1;
+
+        if (mouse.x !== null) {
+          const dx = mouse.x - this.x;
+          const dy = mouse.y - this.y;
+          const d = Math.hypot(dx, dy);
+          if (d < 100) this.r = this.base + (100 - d) / 20;
+          else this.r += (this.base - this.r) * 0.1;
+        }
+
+        if (this.x < -30 || this.x > w + 30 || this.y < -30 || this.y > h + 30) this.reset();
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(168,85,247,${this.a})`;
+        ctx.fill();
+      }
+    }
+
+    function seed() {
+      const n = Math.min(100, Math.floor((w * h) / 12000));
+      dots = Array.from({ length: n }, () => new Dot());
+    }
+    seed();
+    addEventListener('resize', seed);
+
+    (function frame() {
+      ctx.clearRect(0, 0, w, h);
+      for (let i = 0; i < dots.length; i++) {
+        for (let j = i + 1; j < dots.length; j++) {
+          const dx = dots[i].x - dots[j].x;
+          const dy = dots[i].y - dots[j].y;
+          const d = Math.hypot(dx, dy);
+          if (d < 120) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(168,85,247,${0.07 * (1 - d / 120)})`;
+            ctx.lineWidth = 0.6;
+            ctx.moveTo(dots[i].x, dots[i].y);
+            ctx.lineTo(dots[j].x, dots[j].y);
+            ctx.stroke();
+          }
+        }
+        dots[i].step();
+        dots[i].draw();
+      }
+      requestAnimationFrame(frame);
+    })();
+
+    const form = document.getElementById('form');
+    const card = document.getElementById('card');
+    const btn = document.getElementById('btn');
+    const deny = document.getElementById('deny');
+    const fail = document.getElementById('fail');
+    const success = document.getElementById('success');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const u = document.getElementById('user').value.trim();
+      const p = document.getElementById('pass').value;
+
+      btn.classList.add('loading');
+
+      setTimeout(() => {
+        if (u === 'admin' && p === 'admin') {
+          // Correct login
+          btn.textContent = 'SUCCESS';
+          btn.style.background = '#22c55e';
+          btn.style.color = '#fff';
+
+          // Play success sound then redirect
+          success.currentTime = 0;
+          success.play().catch(() => {});
+
+          setTimeout(() => {
+            window.location.href = '02index.html';   // your real website
+          }, 1200);
+
+        } else {
+          // Wrong login
+          btn.classList.remove('loading');
+          card.classList.add('shake');
+          setTimeout(() => card.classList.remove('shake'), 500);
+
+          fail.currentTime = 0;
+          fail.play().catch(() => {});
+
+          deny.classList.add('on');
+          setTimeout(() => deny.classList.remove('on'), 2500);
+        }
+      }, 600);
+    });
+
+    addEventListener('load', () => document.getElementById('user').focus());
+  </script>
+</body>
+</html>
