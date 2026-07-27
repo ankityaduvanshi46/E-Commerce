@@ -235,10 +235,14 @@
       display: flex; gap: 2rem; margin-top: 2.8rem; animation: fadeUp 0.8s 0.5s ease both;
     }
     .stat h3 {
-      font-size: 1.65rem; font-weight: 700;
-      background: linear-gradient(135deg, #fff, #a5b4fc);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    }
+  font-size: 1.65rem;
+  font-weight: 700;
+  display: inline-block;
+  background: linear-gradient(135deg, #fff, #a5b4fc);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
     .stat p { font-size: 0.8rem; color: var(--text-muted); margin: 0; }
     .hero-visual {
       position: absolute; right: 3.5%; top: 50%; transform: translateY(-50%);
@@ -371,6 +375,15 @@
       letter-spacing: 0.45px; margin-bottom: 0.3rem;
     }
     .product-info h3 { font-size: 0.95rem; margin-bottom: 0.35rem; font-weight: 600; line-height: 1.35; }
+    .product-info h3 a:hover { color: #a5b4fc; }
+    .product-img a { display: block; height: 100%; }
+    .product-count-label {
+      text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;
+    }
+    .buy-external {
+      display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.72rem;
+      color: var(--gold); margin-top: 0.25rem; opacity: 0.9;
+    }
     .product-rating {
       display: flex; align-items: center; gap: 0.3rem; margin-bottom: 0.55rem;
       font-size: 0.8rem; color: #fbbf24;
@@ -553,7 +566,7 @@
     @media (min-width: 769px) { .back-top { bottom: 26px; left: 26px; } }
     .back-top.show { opacity: 1; visibility: visible; }
     .back-top:hover { background: rgba(255,255,255,0.15); transform: translateY(-3px); }
-    /* Mobile bottom nav */
+    
     .bottom-nav {
       display: none; position: fixed; bottom: 0; left: 0; right: 0;
       height: var(--bottom-nav-h); background: rgba(10, 10, 18, 0.96);
@@ -579,6 +592,7 @@
       padding: 0 3px; background: var(--accent); color: white; font-size: 0.6rem;
       font-weight: 700; border-radius: 50px; display: flex; align-items: center; justify-content: center;
     }
+    #cartOverlay { z-index: 1400; }
     .cart-drawer {
       position: fixed; top: 0; right: -100%; width: min(370px, 92vw); height: 100vh;
       background: rgba(12, 12, 22, 0.98); backdrop-filter: blur(28px);
@@ -758,12 +772,12 @@
       </div>
       <div class="hero-stats">
         <div class="stat">
-          <h3><span class="counter" data-target="50">0</span>K+</h3>
+          <h3><span class="counter" data-target="12">0</span>K+</h3>
           <p>Happy Customers</p>
         </div>
         <div class="stat">
-          <h3><span class="counter" data-target="2500">0</span>+</h3>
-          <p>Premium Products</p>
+          <h3><span class="counter" data-target="80">0</span>+</h3>
+          <p>Curated Products</p>
         </div>
         <div class="stat">
           <h3>4.9★</h3>
@@ -772,21 +786,21 @@
       </div>
     </div>
     <div class="hero-visual">
-      <div class="float-card glass-card">
-        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop" alt="Watch" loading="lazy" />
-        <h4>Minimal Chronograph</h4>
-        <div class="price">₹15,999 <span class="old-price">₹19,999</span></div>
-      </div>
-      <div class="float-card glass-card">
-        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=300&fit=crop" alt="Sunglasses" loading="lazy" />
-        <h4>Aero Sunglasses</h4>
-        <div class="price">₹4,999</div>
-      </div>
-      <div class="float-card glass-card">
-        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" alt="Headphones" loading="lazy" />
-        <h4>SoundMax Pro</h4>
-        <div class="price">₹18,999 <span class="old-price">₹24,999</span></div>
-      </div>
+      <a href="https://www.amazon.in/s?k=Titan+Crest+1.43+AMOLED+Smart+Watch" target="_blank" rel="noopener noreferrer" class="float-card glass-card" style="text-decoration:none;color:inherit;">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop" alt="Titan Crest Watch" loading="lazy" />
+        <h4>Titan Crest Smart Watch</h4>
+        <div class="price">₹4,499 <span class="old-price">₹11,995</span></div>
+      </a>
+      <a href="https://www.amazon.in/s?k=Fastrack+Sunglasses" target="_blank" rel="noopener noreferrer" class="float-card glass-card" style="text-decoration:none;color:inherit;">
+        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=300&fit=crop" alt="Fastrack Sunglasses" loading="lazy" />
+        <h4>Fastrack Sunglasses</h4>
+        <div class="price">₹799 <span class="old-price">₹1,499</span></div>
+      </a>
+      <a href="https://www.amazon.in/OnePlus-Playback-Translation-Dual-Device-Connectivity/dp/B0FMDL81GS" target="_blank" rel="noopener noreferrer" class="float-card glass-card" style="text-decoration:none;color:inherit;">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" alt="OnePlus Nord Buds" loading="lazy" />
+        <h4>OnePlus Nord Buds 3r</h4>
+        <div class="price">₹1,998 <span class="old-price">₹2,999</span></div>
+      </a>
     </div>
   </section>
 
@@ -801,29 +815,29 @@
       <p>Find what elevates your everyday — curated with care</p>
     </div>
     <div class="categories-grid">
-      <div class="category-card" onclick="filterProducts('Footwear')">
-        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&h=700&fit=crop" alt="Footwear" loading="lazy" />
-        <div class="category-overlay"><h3>Footwear</h3><p>From ₹2,999</p></div>
+      <div class="category-card" onclick="filterProducts('Audio')">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&h=700&fit=crop" alt="Audio" loading="lazy" />
+        <div class="category-overlay"><h3>Audio</h3><p>20 products · From ₹322</p></div>
       </div>
       <div class="category-card" onclick="filterProducts('Watches')">
         <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&h=700&fit=crop" alt="Watches" loading="lazy" />
-        <div class="category-overlay"><h3>Watches</h3><p>From ₹8,999</p></div>
-      </div>
-      <div class="category-card" onclick="filterProducts('Audio')">
-        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&h=700&fit=crop" alt="Audio" loading="lazy" />
-        <div class="category-overlay"><h3>Audio</h3><p>From ₹4,999</p></div>
-      </div>
-      <div class="category-card" onclick="filterProducts('Accessories')">
-        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&h=700&fit=crop" alt="Accessories" loading="lazy" />
-        <div class="category-overlay"><h3>Accessories</h3><p>From ₹1,499</p></div>
+        <div class="category-overlay"><h3>Watches</h3><p>15 products · From ₹1,299</p></div>
       </div>
       <div class="category-card" onclick="filterProducts('Footwear')">
-        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=700&fit=crop" alt="Sneakers" loading="lazy" />
-        <div class="category-overlay"><h3>Sneakers</h3><p>From ₹3,499</p></div>
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&h=700&fit=crop" alt="Footwear" loading="lazy" />
+        <div class="category-overlay"><h3>Footwear</h3><p>15 products · From ₹999</p></div>
       </div>
       <div class="category-card" onclick="filterProducts('Eyewear')">
         <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&h=700&fit=crop" alt="Eyewear" loading="lazy" />
-        <div class="category-overlay"><h3>Eyewear</h3><p>From ₹2,499</p></div>
+        <div class="category-overlay"><h3>Eyewear</h3><p>12 products · From ₹799</p></div>
+      </div>
+      <div class="category-card" onclick="filterProducts('Accessories')">
+        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=600&h=700&fit=crop" alt="Accessories" loading="lazy" />
+        <div class="category-overlay"><h3>Accessories</h3><p>18 products · From ₹109</p></div>
+      </div>
+      <div class="category-card" onclick="filterProducts('all')">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&h=700&fit=crop" alt="All Products" loading="lazy" />
+        <div class="category-overlay"><h3>View All</h3><p>80 curated picks</p></div>
       </div>
     </div>
   </section>
@@ -832,7 +846,7 @@
     <div class="section-header">
       <div class="tag">Featured</div>
       <h2>Trending Products</h2>
-      <p>Hand-picked items that help you rise — clear prices, honest value</p>
+      <p>Hand-picked picks with real prices — click any product to buy on the official store</p>
     </div>
     <div class="filters" id="filters">
       <button class="filter-btn active" data-filter="all">All</button>
@@ -842,6 +856,7 @@
       <button class="filter-btn" data-filter="Eyewear">Eyewear</button>
       <button class="filter-btn" data-filter="Accessories">Accessories</button>
     </div>
+    <p class="product-count-label" id="productCountLabel">Showing all products</p>
     <div class="products-grid" id="productsGrid"></div>
   </section>
 
@@ -1019,7 +1034,7 @@
         <h4>Contact</h4>
         <ul>
           <li><a href="https://wa.me/917310166562" target="_blank" rel="noopener">WhatsApp: +91 73101 66562</a></li>
-          <li><a href="mailto:hello@yaduvanshi.store">hello@yaduvanshi.store</a></li>
+          <li><a href="mailto:ankityadavlko46@gmai.com">hello@yaduvanshi.store</a></li>
           <li><a href="#" onclick="openModal('help'); return false;">Help Center</a></li>
           <li><a href="https://wa.me/917310166562" target="_blank" rel="noopener">Live Chat</a></li>
         </ul>
@@ -1039,22 +1054,21 @@
   <button class="help-btn" onclick="openModal('help')" title="Need Help?">?</button>
   <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
 
-  <!-- Mobile Bottom Nav (Flipkart / Amazon style) -->
   <nav class="bottom-nav" id="bottomNav">
-    <a href="#home" class="bottom-nav-item active" data-page="home">
+    <button type="button" class="bottom-nav-item active" data-page="home" onclick="goBottomNav('home')">
       <span class="icon">🏠</span><span>Home</span>
-    </a>
-    <a href="#shop" class="bottom-nav-item" data-page="shop">
+    </button>
+    <button type="button" class="bottom-nav-item" data-page="shop" onclick="goBottomNav('shop')">
       <span class="icon">🛍️</span><span>Shop</span>
-    </a>
-    <button class="bottom-nav-item" onclick="openCart()" data-page="cart">
+    </button>
+    <button type="button" class="bottom-nav-item" data-page="cart" onclick="goBottomNav('cart')">
       <span class="icon">🛒</span><span>Cart</span>
       <span class="badge" id="bottomCartCount" style="display:none">0</span>
     </button>
-    <button class="bottom-nav-item" onclick="openModal('orders')" data-page="orders">
+    <button type="button" class="bottom-nav-item" data-page="orders" onclick="goBottomNav('orders')">
       <span class="icon">📦</span><span>Orders</span>
     </button>
-    <button class="bottom-nav-item" onclick="openModal('account')" data-page="account">
+    <button type="button" class="bottom-nav-item" data-page="account" onclick="goBottomNav('account')">
       <span class="icon">👤</span><span>Account</span>
     </button>
   </nav>
@@ -1070,7 +1084,8 @@
     </div>
     <div class="cart-footer">
       <div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div>
-      <button class="btn btn-primary" style="width:100%" onclick="checkout()">Proceed to Checkout</button>
+      <button class="btn btn-primary" style="width:100%;margin-bottom:0.5rem;" onclick="checkout()">💬 Order on WhatsApp</button>
+      <p style="font-size:0.75rem;color:var(--text-muted);text-align:center;">Or click any product to buy on the official store</p>
     </div>
   </div>
 
@@ -1162,23 +1177,106 @@
 
   <script>
     const products = [
-      { id: 1, name: "Aero Noise-Cancel Headphones", cat: "Audio", price: 18999, old: 24999, rating: 4.9, reviews: 1284, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop", badge: "Hot", desc: "Premium ANC headphones with 40h battery and crystal-clear sound." },
-      { id: 2, name: "Minimal Chronograph Watch", cat: "Watches", price: 15999, old: 19999, rating: 4.8, reviews: 892, img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=500&fit=crop", badge: "Sale", desc: "Elegant stainless steel chronograph with sapphire crystal." },
-      { id: 3, name: "Urban Runner Sneakers", cat: "Footwear", price: 4999, old: null, rating: 4.7, reviews: 2103, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop", badge: "New", desc: "Lightweight breathable sneakers designed for all-day comfort." },
-      { id: 4, name: "Crystal Blue Sunglasses", cat: "Eyewear", price: 3499, old: 4999, rating: 4.6, reviews: 567, img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&h=500&fit=crop", badge: null, desc: "UV400 protection with polarized lenses and lightweight frames." },
-      { id: 5, name: "Leather Crossbody Bag", cat: "Accessories", price: 6999, old: 8999, rating: 4.9, reviews: 743, img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&h=500&fit=crop", badge: "Hot", desc: "Genuine full-grain leather with adjustable strap and multiple pockets." },
-      { id: 6, name: "Wireless Earbuds Pro", cat: "Audio", price: 5999, old: 8999, rating: 4.8, reviews: 3120, img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&h=500&fit=crop", badge: "Sale", desc: "True wireless earbuds with ANC and 32h total playtime." },
-      { id: 7, name: "Classic Oxford Shoes", cat: "Footwear", price: 7499, old: null, rating: 4.7, reviews: 456, img: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?w=500&h=500&fit=crop", badge: null, desc: "Handcrafted leather oxfords for formal and smart-casual looks." },
-      { id: 8, name: "Smart Fitness Band", cat: "Accessories", price: 2999, old: 3999, rating: 4.5, reviews: 1890, img: "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=500&h=500&fit=crop", badge: "New", desc: "Track heart rate, sleep, steps with 14-day battery life." },
-      { id: 9, name: "Titanium Frame Glasses", cat: "Eyewear", price: 5499, old: 7499, rating: 4.9, reviews: 678, img: "https://images.unsplash.com/photo-1577803645773-f96470509666?w=500&h=500&fit=crop", badge: "Bestseller", desc: "Ultra-light titanium frames with blue-light blocking lenses." },
-      { id: 10, name: "Premium Leather Wallet", cat: "Accessories", price: 2499, old: null, rating: 4.8, reviews: 2341, img: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=500&h=500&fit=crop", badge: "Bestseller", desc: "Slim RFID-blocking wallet crafted from premium Italian leather." },
-      { id: 11, name: "Studio Monitor Speakers", cat: "Audio", price: 24999, old: 32999, rating: 4.9, reviews: 512, img: "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=500&h=500&fit=crop", badge: "Hot", desc: "Professional-grade studio monitors with rich, accurate sound." },
-      { id: 12, name: "Trail Blazer Boots", cat: "Footwear", price: 8999, old: 11999, rating: 4.7, reviews: 890, img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&h=500&fit=crop", badge: "Sale", desc: "Waterproof hiking boots with superior grip and ankle support." }
+      // Audio — real Amazon bestsellers (prices & names from amazon.in)
+      { id: 1, name: "OnePlus Nord Buds 3r TWS Earbuds", cat: "Audio", price: 1998, old: 2999, rating: 4.3, reviews: 48574, img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&h=500&fit=crop", badge: "Hot", desc: "Up to 54 Hrs playback, 2-mic clear calls, 3D Spatial Audio, AI Translation, 12.4mm drivers.", url: "https://www.amazon.in/OnePlus-Playback-Translation-Dual-Device-Connectivity/dp/B0FMDL81GS" },
+      { id: 2, name: "boAt Bassheads 300C Wired Earphones", cat: "Audio", price: 549, old: 999, rating: 4.0, reviews: 119873, img: "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&h=500&fit=crop", badge: "Bestseller", desc: "Type-C jack, 10mm drivers, signature sound, in-line mic, integrated controls.", url: "https://www.amazon.in/Bassheads-Earphones-Signature-Microphone-Integrated/dp/B0FM38916Y" },
+      { id: 3, name: "boAt Airdopes 219 TWS Earbuds", cat: "Audio", price: 1099, old: 3990, rating: 3.8, reviews: 6569, img: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500&h=500&fit=crop", badge: "Sale", desc: "4Mics ENx, 40H battery, best-in-segment calling, app support, Bluetooth earbuds.", url: "https://www.amazon.in/boAt-Airdopes-Bluetooth-Wireless-Earphones/dp/B0FC2Y3XGV" },
+      { id: 4, name: "OnePlus Bullets Wireless Z3 Neckband", cat: "Audio", price: 1999, old: 2999, rating: 4.2, reviews: 234939, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop", badge: "Hot", desc: "12.4mm drivers, 3D Spatial Audio, 10 min charge = 27 hrs, BT 5.4.", url: "https://www.amazon.in/OnePlus-Wireless-Neckband-Playback-Enhancement/dp/B0FBRGKXHG" },
+      { id: 5, name: "boAt Rockerz 255 Pro+ Neckband", cat: "Audio", price: 1199, old: 3499, rating: 4.0, reviews: 206709, img: "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&h=500&fit=crop", badge: "Bestseller", desc: "60H battery, fast charge, IPX7, dual pair, low latency, magnetic buds.", url: "https://www.amazon.in/boAt-Rockerz-255-Pro-Earphones/dp/B08TV2P1N8" },
+      { id: 6, name: "Portronics Conch Theta C Type-C Earphones", cat: "Audio", price: 322, old: 799, rating: 4.1, reviews: 11249, img: "https://images.unsplash.com/photo-1598331668826-20cecc770dfa?w=500&h=500&fit=crop", badge: "Sale", desc: "14.2mm driver, in-line HD mic, TPE anti-tangle wire, wide compatibility.", url: "https://www.amazon.in/Portronics-Earphones-Powerful-Controls-Compatibility/dp/B0DDHM6D3L" },
+      { id: 7, name: "OnePlus Nord Buds 3 Pro ANC", cat: "Audio", price: 3038, old: 4999, rating: 4.3, reviews: 22929, img: "https://images.unsplash.com/photo-1606220588911-5112d0e2d0c0?w=500&h=500&fit=crop", badge: "New", desc: "Up to 49dB ANC, 12.4mm drivers, 10 min = 11 hrs charge, 44 hrs total playback.", url: "https://www.amazon.in/OnePlus-Wireless-Bluetooth-Cancellation-Charging/dp/B0D7HZ3KK9" },
+      { id: 8, name: "realme Buds Wireless 5 ANC", cat: "Audio", price: 1676, old: 2999, rating: 4.0, reviews: 93805, img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&h=500&fit=crop", badge: "Hot", desc: "50dB ANC, 13.6mm dynamic bass, 360° spatial, 45ms latency, 38 hrs playback.", url: "https://www.amazon.in/realme-Wireless-Bluetooth-Headphones-Connection/dp/B0DNPWJLQC" },
+      { id: 9, name: "realme Buds T200x TWS", cat: "Audio", price: 1579, old: 2999, rating: 4.1, reviews: 34260, img: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500&h=500&fit=crop", badge: "Sale", desc: "12.4mm bass drivers, 25dB ANC, quad mic, 45ms latency, 48 hrs playback.", url: "https://www.amazon.in/realme-Wireless-Earbuds-Dynamic-Playback/dp/B0FBR6HGXM" },
+      { id: 10, name: "Noise Buds N1 TWS", cat: "Audio", price: 1199, old: 2999, rating: 3.8, reviews: 16415, img: "https://images.unsplash.com/photo-1598331668826-20cecc770dfa?w=500&h=500&fit=crop", badge: null, desc: "Chrome finish, 40H playtime, quad mic ENC, ultra low latency gaming, Instacharge.", url: "https://www.amazon.in/Noise-Launched-Wireless-Playtime-Instacharge/dp/B0CQJZD55X" },
+      { id: 11, name: "boAt Nirvana Ion TWS", cat: "Audio", price: 1799, old: 4990, rating: 4.1, reviews: 14227, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop", badge: "Hot", desc: "120HRS battery, Crystal Bionic Sound, Dual EQ, 4Mics ENx, IPX4, app support.", url: "https://www.amazon.in/boAt-Nirvana-Technology-Detection-Bluetooth/dp/B0BW8TXJJ2" },
+      { id: 12, name: "JBL C100SI Wired In-Ear", cat: "Audio", price: 649, old: 999, rating: 4.1, reviews: 206946, img: "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&h=500&fit=crop", badge: "Bestseller", desc: "Pure Bass sound, one-button remote, premium metallic finish, angled buds.", url: "https://www.amazon.in/JBL-Headphones-Multi-function-Premium-Metallic/dp/B01DEWVZ2C" },
+      { id: 13, name: "Fire-Boltt Aero TWS Earbuds", cat: "Audio", price: 699, old: 2499, rating: 3.8, reviews: 12312, img: "https://images.unsplash.com/photo-1606220588911-5112d0e2d0c0?w=500&h=500&fit=crop", badge: "Sale", desc: "Custom EQ, BT 5.4, 50H playtime, 50ms low latency gaming, IPX4 waterproof.", url: "https://www.amazon.in/Fire-Boltt-Wireless-Bluetooth-Playtime-Waterproof/dp/B0FVS5PRCH" },
+      { id: 14, name: "boAt Rockerz 113 Neckband", cat: "Audio", price: 919, old: 2499, rating: 4.0, reviews: 12158, img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&h=500&fit=crop", badge: null, desc: "40H battery, dual pair, fast charge, ENx Tech, magnetic buds, BT neckband.", url: "https://www.amazon.in/boAt-Rockerz-Magnetic-Bluetooth-Earphones/dp/B0F7Y54PJX" },
+      { id: 15, name: "HAMMER Airflow Neo Earbuds", cat: "Audio", price: 599, old: 1999, rating: 3.9, reviews: 1012, img: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500&h=500&fit=crop", badge: "New", desc: "80H playtime, 13mm titanium driver, 40ms gaming mode, Type-C, dual-tone design.", url: "https://www.amazon.in/HAMMER-Playtime-Assistant-Lightweight-Dual-Tone/dp/B0GDTRYXYF" },
+      // Watches
+      { id: 16, name: "Titan Crest AMOLED Smart Watch", cat: "Watches", price: 4499, old: 11995, rating: 4.0, reviews: 806, img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=500&fit=crop", badge: "Sale", desc: "1.43” AMOLED, BT calling, AI Morning Briefs, functional crown, 100+ sports modes.", url: "https://www.amazon.in/s?k=Titan+Crest+1.43+AMOLED+Smart+Watch" },
+      { id: 17, name: "Titan Celestor GPS Smart Watch", cat: "Watches", price: 7500, old: 9995, rating: 4.0, reviews: 435, img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500&h=500&fit=crop", badge: "Hot", desc: "1.43\" AMOLED, built-in GPS, advanced health, AI voice assistant, aluminium case.", url: "https://www.amazon.in/s?k=Titan+Celestor+AMOLED+Smart+Watch" },
+      { id: 18, name: "Fastrack Women Silicone Analog Watch", cat: "Watches", price: 1755, old: 1795, rating: 4.3, reviews: 1700, img: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=500&h=500&fit=crop", badge: null, desc: "Trendies analog pink dial, silicone strap, stylish everyday watch for women.", url: "https://www.amazon.in/s?k=Fastrack+Women+Silicone+Trendies+Analog" },
+      { id: 19, name: "Noise ColorFit Pulse 3 Smartwatch", cat: "Watches", price: 2499, old: 5999, rating: 4.1, reviews: 12500, img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500&h=500&fit=crop", badge: "Bestseller", desc: "1.96\" largest display, BT calling, premium build, auto sport detection, 170+ faces.", url: "https://www.amazon.in/Noise-ColorFit-Pulse-3/dp/B0CQRQK8L8" },
+      { id: 20, name: "CMF Watch 3 Pro by Nothing", cat: "Watches", price: 4999, old: 6999, rating: 4.2, reviews: 3200, img: "https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=500&h=500&fit=crop", badge: "New", desc: "Dual-band GPS, refined budget smartwatch with premium build and long battery.", url: "https://www.amazon.in/s?k=CMF+Watch+3+Pro" },
+      { id: 21, name: "Fire-Boltt Ninja Call Pro Smartwatch", cat: "Watches", price: 1499, old: 7999, rating: 4.0, reviews: 45000, img: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=500&h=500&fit=crop", badge: "Sale", desc: "1.69\" display, BT calling, 120+ sports modes, SpO2, heart rate, IP67.", url: "https://www.amazon.in/s?k=Fire-Boltt+Ninja+Call+Pro" },
+      { id: 22, name: "boAt Wave Call 2 Smartwatch", cat: "Watches", price: 1299, old: 6990, rating: 3.9, reviews: 28000, img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=500&fit=crop", badge: "Hot", desc: "1.83\" HD display, BT calling, 100+ watch faces, health monitoring suite.", url: "https://www.amazon.in/s?k=boAt+Wave+Call+2" },
+      { id: 23, name: "Noise ColorFit Ultra 3", cat: "Watches", price: 3499, old: 7999, rating: 4.1, reviews: 8900, img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500&h=500&fit=crop", badge: null, desc: "1.96\" AMOLED, always-on display, BT calling, metal body, 100+ sports modes.", url: "https://www.amazon.in/s?k=Noise+ColorFit+Ultra+3" },
+      { id: 24, name: "Fastrack Reflex Vox Smartwatch", cat: "Watches", price: 2495, old: 5995, rating: 4.0, reviews: 5600, img: "https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=500&h=500&fit=crop", badge: "Sale", desc: "1.78\" AMOLED, voice assistant, SpO2, sleep tracking, stylish design.", url: "https://www.amazon.in/s?k=Fastrack+Reflex+Vox" },
+      { id: 25, name: "Titan Smart 3 Watch", cat: "Watches", price: 5995, old: 9995, rating: 4.2, reviews: 2100, img: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=500&h=500&fit=crop", badge: "Hot", desc: "AMOLED display, BT calling, health suite, premium metal build from Titan.", url: "https://www.amazon.in/s?k=Titan+Smart+3+Watch" },
+      // Footwear
+      { id: 26, name: "Campus EMINET Men's Sneakers", cat: "Footwear", price: 2599, old: 3999, rating: 4.2, reviews: 8500, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop", badge: "Bestseller", desc: "Clean low-profile sneaker, chunky sole, EVA midsole, everyday comfort.", url: "https://www.flipkart.com/search?q=Campus+EMINET+Men%27s+Sneakers" },
+      { id: 27, name: "Nike Revolution 6 Running Shoes", cat: "Footwear", price: 3495, old: 4995, rating: 4.4, reviews: 12000, img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&h=500&fit=crop", badge: "Hot", desc: "Soft foam midsole, breathable mesh, ideal for daily runs and gym.", url: "https://www.amazon.in/s?k=Nike+Revolution+6" },
+      { id: 28, name: "Puma Smash V2 Sneakers", cat: "Footwear", price: 2799, old: 4499, rating: 4.3, reviews: 9800, img: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=500&h=500&fit=crop", badge: "Sale", desc: "Classic court style, durable leather upper, rubber outsole for grip.", url: "https://www.amazon.in/s?k=Puma+Smash+V2" },
+      { id: 29, name: "Adidas Lite Racer 3.0", cat: "Footwear", price: 2999, old: 4599, rating: 4.3, reviews: 6700, img: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=500&h=500&fit=crop", badge: null, desc: "Lightweight running-inspired sneakers with Cloudfoam comfort.", url: "https://www.amazon.in/s?k=Adidas+Lite+Racer+3.0" },
+      { id: 30, name: "Skechers Go Walk Max", cat: "Footwear", price: 3999, old: 5999, rating: 4.5, reviews: 5400, img: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&h=500&fit=crop", badge: "Hot", desc: "Ultra-lightweight walking shoes with Goga Max insole for all-day comfort.", url: "https://www.amazon.in/s?k=Skechers+Go+Walk+Max" },
+      { id: 31, name: "Red Tape Men's Casual Shoes", cat: "Footwear", price: 1499, old: 3999, rating: 4.1, reviews: 15000, img: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=500&h=500&fit=crop", badge: "Sale", desc: "Stylish casual sneakers, memory foam insole, breathable design.", url: "https://www.amazon.in/s?k=Red+Tape+Men+Casual+Shoes" },
+      { id: 32, name: "Woodland Men's Outdoor Boots", cat: "Footwear", price: 4495, old: 5995, rating: 4.2, reviews: 3200, img: "https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=500&h=500&fit=crop", badge: null, desc: "Rugged outdoor boots, water-resistant leather, superior grip sole.", url: "https://www.amazon.in/s?k=Woodland+Men+Outdoor+Boots" },
+      { id: 33, name: "Bata Power Men's Sports Shoes", cat: "Footwear", price: 1299, old: 2499, rating: 4.0, reviews: 8900, img: "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=500&h=500&fit=crop", badge: "Bestseller", desc: "Affordable sports shoes with cushioned sole for running and walking.", url: "https://www.amazon.in/s?k=Bata+Power+Men+Sports+Shoes" },
+      { id: 34, name: "Sparx Men's Running Shoes", cat: "Footwear", price: 999, old: 1999, rating: 4.1, reviews: 22000, img: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=500&h=500&fit=crop", badge: "Sale", desc: "Lightweight mesh upper, comfortable EVA sole, everyday running pair.", url: "https://www.amazon.in/s?k=Sparx+Men+Running+Shoes" },
+      { id: 35, name: "HRX by Hrithik Roshan Sneakers", cat: "Footwear", price: 1899, old: 3499, rating: 4.2, reviews: 11000, img: "https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?w=500&h=500&fit=crop", badge: "Hot", desc: "Sporty lifestyle sneakers, breathable, stylish for gym and casual wear.", url: "https://www.myntra.com/search?q=HRX+Sneakers" },
+      // Eyewear
+      { id: 36, name: "Fastrack UV Protected Sunglasses", cat: "Eyewear", price: 799, old: 1499, rating: 4.2, reviews: 18500, img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&h=500&fit=crop", badge: "Bestseller", desc: "UV400 protection, polarized options, lightweight frames for daily wear.", url: "https://www.amazon.in/s?k=Fastrack+Sunglasses" },
+      { id: 37, name: "Ray-Ban Aviator Classic", cat: "Eyewear", price: 6990, old: 8990, rating: 4.6, reviews: 4200, img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&h=500&fit=crop", badge: "Hot", desc: "Iconic aviator shape, G-15 lenses, gold frame, timeless style.", url: "https://www.amazon.in/s?k=Ray-Ban+Aviator" },
+      { id: 38, name: "Vincent Chase Blue Light Glasses", cat: "Eyewear", price: 999, old: 1999, rating: 4.3, reviews: 9500, img: "https://images.unsplash.com/photo-1577803645773-f96470509666?w=500&h=500&fit=crop", badge: "Sale", desc: "Blue-light blocking lenses, lightweight TR90 frames, computer eye strain relief.", url: "https://www.lenskart.com/vincent-chase" },
+      { id: 39, name: "John Jacobs Square Sunglasses", cat: "Eyewear", price: 2499, old: 4999, rating: 4.4, reviews: 2100, img: "https://images.unsplash.com/photo-1577803645773-f96470509666?w=500&h=500&fit=crop", badge: null, desc: "Premium square frames, polarized lenses, modern urban look.", url: "https://www.lenskart.com/john-jacobs" },
+      { id: 40, name: "Oakley Holbrook Sunglasses", cat: "Eyewear", price: 8990, old: 11990, rating: 4.7, reviews: 1800, img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&h=500&fit=crop", badge: "Hot", desc: "Prizm lens technology, durable O Matter frame, sport & lifestyle.", url: "https://www.amazon.in/s?k=Oakley+Holbrook" },
+      { id: 41, name: "Lenskart Air Online Glasses", cat: "Eyewear", price: 1499, old: 2999, rating: 4.3, reviews: 7200, img: "https://images.unsplash.com/photo-1574258495973-f010dfbb5041?w=500&h=500&fit=crop", badge: "New", desc: "Ultra-light frames under 15g, blue-cut lenses, stylish everyday glasses.", url: "https://www.lenskart.com" },
+      { id: 42, name: "Polaroid Polarized Sunglasses", cat: "Eyewear", price: 2499, old: 3999, rating: 4.3, reviews: 3400, img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&h=500&fit=crop", badge: "Sale", desc: "Genuine Polaroid polarized lenses, UV400, classic and modern styles.", url: "https://www.amazon.in/s?k=Polaroid+Sunglasses" },
+      // Accessories
+      { id: 43, name: "Ambrane Unbreakable Type-C Cable", cat: "Accessories", price: 149, old: 499, rating: 4.0, reviews: 37907, img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500&h=500&fit=crop", badge: "Bestseller", desc: "3A fast charging, 1.5m braided, 480Mbps data sync, Quick Charge 3.0.", url: "https://www.amazon.in/Ambrane-Unbreakable-Charging-Smartphones-Tablets/dp/B08C7JG6PR" },
+      { id: 44, name: "Samsung 25W USB-C Travel Adaptor", cat: "Accessories", price: 628, old: 1499, rating: 4.4, reviews: 22108, img: "https://images.unsplash.com/photo-1609091839311-d5365f0ff0d8?w=500&h=500&fit=crop", badge: "Hot", desc: "Original 25W Type-C adaptor, Super Fast Charging compatible with Galaxy series.", url: "https://www.amazon.in/s?k=Samsung+25W+USB+Type-C+Travel+Adaptor" },
+      { id: 45, name: "Portronics Bridge Y USB-C OTG", cat: "Accessories", price: 109, old: 499, rating: 4.2, reviews: 7040, img: "https://images.unsplash.com/photo-1625948515291-69613efd103f?w=500&h=500&fit=crop", badge: "Sale", desc: "USB 3.0 to Type-C OTG, 10Gbps, Thunderbolt compatible, high-speed data.", url: "https://www.amazon.in/s?k=Portronics+Bridge+Y+USB+3.0" },
+      { id: 46, name: "boAt EnergyShroom Power Bank 10000mAh", cat: "Accessories", price: 999, old: 2499, rating: 4.1, reviews: 28000, img: "https://images.unsplash.com/photo-1609091839311-d5365f0ff0d8?w=500&h=500&fit=crop", badge: "Hot", desc: "10000mAh, 22.5W fast charge, dual output, compact design for travel.", url: "https://www.amazon.in/s?k=boAt+EnergyShroom+Power+Bank" },
+      { id: 47, name: "Noise ColorFit Fitness Band", cat: "Accessories", price: 1499, old: 2999, rating: 3.8, reviews: 15000, img: "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=500&h=500&fit=crop", badge: "Sale", desc: "0.96\" color display, HR, SpO2, sleep tracking, 5-day battery, IP68.", url: "https://www.amazon.in/Noise-ColorFit-Fitness-Band-Black/dp/B07C5SD6R9" },
+      { id: 48, name: "Wildcraft Backpack 30L", cat: "Accessories", price: 1499, old: 2999, rating: 4.3, reviews: 8900, img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=500&fit=crop", badge: "Bestseller", desc: "Durable outdoor backpack, multiple compartments, laptop sleeve, water-resistant.", url: "https://www.amazon.in/s?k=Wildcraft+Backpack+30L" },
+      { id: 49, name: "American Tourister Cabin Luggage", cat: "Accessories", price: 3999, old: 7999, rating: 4.4, reviews: 12000, img: "https://images.unsplash.com/photo-1565022536102-8f0d4b4e0b0a?w=500&h=500&fit=crop", badge: "Hot", desc: "Hard-shell cabin trolley, spinner wheels, TSA lock, lightweight polycarbonate.", url: "https://www.amazon.in/s?k=American+Tourister+Cabin+Luggage" },
+      { id: 50, name: "Skybags Brat Backpack", cat: "Accessories", price: 1299, old: 2499, rating: 4.2, reviews: 15000, img: "https://images.unsplash.com/photo-1622560480605-d83b829ac78c?w=500&h=500&fit=crop", badge: "Sale", desc: "Stylish laptop backpack, 3 compartments, water-resistant, everyday college & office.", url: "https://www.amazon.in/s?k=Skybags+Brat+Backpack" },
+      { id: 51, name: "Portronics Power Bank 20000mAh", cat: "Accessories", price: 1499, old: 3499, rating: 4.1, reviews: 9500, img: "https://images.unsplash.com/photo-1609091839311-d5365f0ff0d8?w=500&h=500&fit=crop", badge: null, desc: "20000mAh high capacity, dual USB + Type-C, LED indicator, fast charging.", url: "https://www.amazon.in/s?k=Portronics+Power+Bank+20000mAh" },
+      { id: 52, name: "Mi 10000mAh Power Bank 3i", cat: "Accessories", price: 1299, old: 1999, rating: 4.3, reviews: 85000, img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=500&h=500&fit=crop", badge: "Bestseller", desc: "18W fast charge, dual output, aluminium body, reliable Xiaomi quality.", url: "https://www.amazon.in/s?k=Mi+10000mAh+Power+Bank+3i" },
+      { id: 53, name: "Zebronics Type-C Wired Earphones", cat: "Accessories", price: 229, old: 499, rating: 3.5, reviews: 1029, img: "https://images.unsplash.com/photo-1598331668826-20cecc770dfa?w=500&h=500&fit=crop", badge: "Sale", desc: "Type-C wired, in-line mic, deep bass, 10mm neodymium driver, lightweight.", url: "https://www.amazon.in/Zebronics-Type-C-Earphones-Neodymium-Compatible/dp/B0FTZ519VK" },
+      { id: 54, name: "boAt Airdopes Joy TWS", cat: "Audio", price: 899, old: 3490, rating: 3.8, reviews: 9900, img: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500&h=500&fit=crop", badge: "Sale", desc: "35Hrs battery, fast charge, IWP Tech, low latency, 2Mic ENx, pocketable design.", url: "https://www.amazon.in/s?k=boAt+Airdopes+Joy" },
+      { id: 55, name: "Nothing Headphone (1)", cat: "Audio", price: 21999, old: 24999, rating: 4.5, reviews: 850, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop", badge: "New", desc: "Transparent design, KEF-tuned sound, ANC, spatial audio, up to 80 hrs battery.", url: "https://www.amazon.in/s?k=Nothing+Headphone+1" },
+      // More Audio
+      { id: 56, name: "boAt Airdopes 141 Gen 2", cat: "Audio", price: 899, old: 4490, rating: 3.9, reviews: 90100, img: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500&h=500&fit=crop", badge: "Bestseller", desc: "4 Mics ENx, 48 Hrs playback, free music streaming, low latency, IPX4, BT 5.4.", url: "https://www.amazon.in/s?k=boAt+Airdopes+141+Gen+2" },
+      { id: 57, name: "Sony WH-CH520 Wireless Headphones", cat: "Audio", price: 4490, old: 5990, rating: 4.3, reviews: 21000, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop", badge: "Hot", desc: "Up to 50 hrs battery, multipoint connection, custom EQ via app, lightweight.", url: "https://www.amazon.in/s?k=Sony+WH-CH520" },
+      { id: 58, name: "JBL Tune 510BT Headphones", cat: "Audio", price: 2999, old: 4499, rating: 4.2, reviews: 35000, img: "https://images.unsplash.com/photo-1484704849700-f032a568e944?w=500&h=500&fit=crop", badge: "Sale", desc: "Pure Bass sound, 40 hrs battery, foldable design, multi-point connect.", url: "https://www.amazon.in/s?k=JBL+Tune+510BT" },
+      // More Watches
+      { id: 59, name: "Noise ColorFit Pro 5 Max", cat: "Watches", price: 3999, old: 7999, rating: 4.2, reviews: 6700, img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=500&h=500&fit=crop", badge: "Hot", desc: "1.96\" AMOLED, BT calling, 100+ sports modes, metal body, 7-day battery.", url: "https://www.amazon.in/s?k=Noise+ColorFit+Pro+5+Max" },
+      { id: 60, name: "boAt Wave Signature Smartwatch", cat: "Watches", price: 1799, old: 5990, rating: 4.0, reviews: 14000, img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&h=500&fit=crop", badge: "Sale", desc: "1.69\" HD display, multiple sports modes, SpO2, heart rate, stylish straps.", url: "https://www.amazon.in/s?k=boAt+Wave+Signature" },
+      { id: 61, name: "Amazfit Bip 5 Smartwatch", cat: "Watches", price: 4999, old: 7999, rating: 4.3, reviews: 4200, img: "https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=500&h=500&fit=crop", badge: "New", desc: "1.92\" HD display, Alexa built-in, 10-day battery, GPS, 120+ sports modes.", url: "https://www.amazon.in/s?k=Amazfit+Bip+5" },
+      { id: 62, name: "Titan Crest 2.0 Smart Watch", cat: "Watches", price: 5499, old: 9995, rating: 4.1, reviews: 980, img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500&h=500&fit=crop", badge: "Hot", desc: "AMOLED display, BT calling, AI features, aluminium body, health tracking.", url: "https://www.amazon.in/s?k=Titan+Crest+Smart+Watch" },
+      // More Footwear
+      { id: 63, name: "Nike Air Max SC Sneakers", cat: "Footwear", price: 5995, old: 7995, rating: 4.5, reviews: 5600, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&h=500&fit=crop", badge: "Hot", desc: "Visible Air cushioning, durable outsole, classic lifestyle look.", url: "https://www.amazon.in/s?k=Nike+Air+Max+SC" },
+      { id: 64, name: "Adidas Runfalcon 3.0", cat: "Footwear", price: 3499, old: 4999, rating: 4.3, reviews: 8900, img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&h=500&fit=crop", badge: "Sale", desc: "Cloudfoam midsole, breathable mesh, everyday running comfort.", url: "https://www.amazon.in/s?k=Adidas+Runfalcon+3.0" },
+      { id: 65, name: "Puma Softride Premier", cat: "Footwear", price: 3299, old: 5499, rating: 4.2, reviews: 4100, img: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=500&h=500&fit=crop", badge: null, desc: "Softride foam cushioning, sleek design, all-day walking comfort.", url: "https://www.amazon.in/s?k=Puma+Softride+Premier" },
+      { id: 66, name: "Reebok Runner NT Running Shoes", cat: "Footwear", price: 2499, old: 3999, rating: 4.1, reviews: 7200, img: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=500&h=500&fit=crop", badge: "Sale", desc: "Lightweight runners with responsive cushioning for daily training.", url: "https://www.amazon.in/s?k=Reebok+Runner+NT" },
+      { id: 67, name: "Campus Sutra Men's Sneakers", cat: "Footwear", price: 1199, old: 2499, rating: 4.0, reviews: 18000, img: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=500&h=500&fit=crop", badge: "Bestseller", desc: "Affordable stylish sneakers, memory foam, everyday casual wear.", url: "https://www.amazon.in/s?k=Campus+Sutra+Sneakers" },
+      // More Eyewear
+      { id: 68, name: "Fastrack Gradient Sunglasses", cat: "Eyewear", price: 999, old: 1799, rating: 4.2, reviews: 9200, img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&h=500&fit=crop", badge: "Sale", desc: "Gradient lenses, UV400, trendy frames for men and women.", url: "https://www.amazon.in/s?k=Fastrack+Gradient+Sunglasses" },
+      { id: 69, name: "Voyage Polarized Sunglasses", cat: "Eyewear", price: 1299, old: 2499, rating: 4.1, reviews: 5600, img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&h=500&fit=crop", badge: "Hot", desc: "Polarized lenses, lightweight metal frame, driving & outdoor ready.", url: "https://www.amazon.in/s?k=Voyage+Polarized+Sunglasses" },
+      { id: 70, name: "Lenskart Hustlr Blue Cut Glasses", cat: "Eyewear", price: 1299, old: 2500, rating: 4.4, reviews: 11000, img: "https://images.unsplash.com/photo-1574258495973-f010dfbb5041?w=500&h=500&fit=crop", badge: "Bestseller", desc: "Blue-light blocking, anti-glare, stylish frames for screen time.", url: "https://www.lenskart.com" },
+      { id: 71, name: "IDEE Square Sunglasses", cat: "Eyewear", price: 1499, old: 2999, rating: 4.0, reviews: 2800, img: "https://images.unsplash.com/photo-1577803645773-f96470509666?w=500&h=500&fit=crop", badge: null, desc: "Square frame sunglasses, UV protection, modern fashion look.", url: "https://www.amazon.in/s?k=IDEE+Square+Sunglasses" },
+      { id: 72, name: "Carrera Sport Sunglasses", cat: "Eyewear", price: 4990, old: 7990, rating: 4.5, reviews: 1500, img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&h=500&fit=crop", badge: "Hot", desc: "Sport wrap design, polarized, premium Italian brand quality.", url: "https://www.amazon.in/s?k=Carrera+Sunglasses" },
+      // More Accessories
+      { id: 73, name: "Anker 20000mAh Power Bank", cat: "Accessories", price: 2499, old: 3999, rating: 4.5, reviews: 22000, img: "https://images.unsplash.com/photo-1609091839311-d5365f0ff0d8?w=500&h=500&fit=crop", badge: "Hot", desc: "PowerCore 20K, dual USB, PowerIQ fast charge, reliable Anker quality.", url: "https://www.amazon.in/s?k=Anker+20000mAh+Power+Bank" },
+      { id: 74, name: "Amazon Basics Laptop Backpack", cat: "Accessories", price: 999, old: 1999, rating: 4.2, reviews: 15000, img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&h=500&fit=crop", badge: "Sale", desc: "15.6\" laptop compartment, water-resistant, multiple pockets.", url: "https://www.amazon.in/s?k=Amazon+Basics+Laptop+Backpack" },
+      { id: 75, name: "Safari Ray Polycarbonate Luggage", cat: "Accessories", price: 3499, old: 6999, rating: 4.3, reviews: 9800, img: "https://images.unsplash.com/photo-1565022536102-8f0d4b4e0b0a?w=500&h=500&fit=crop", badge: "Bestseller", desc: "Hard-shell cabin bag, spinner wheels, TSA lock, lightweight.", url: "https://www.amazon.in/s?k=Safari+Ray+Luggage" },
+      { id: 76, name: "Spigen Tough Armor Phone Case", cat: "Accessories", price: 1299, old: 2499, rating: 4.4, reviews: 18000, img: "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=500&h=500&fit=crop", badge: null, desc: "Military-grade protection, kickstand, dual-layer defense for smartphones.", url: "https://www.amazon.in/s?k=Spigen+Tough+Armor" },
+      { id: 77, name: "Portronics SoundDrum Bluetooth Speaker", cat: "Accessories", price: 1499, old: 2999, rating: 4.1, reviews: 7500, img: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500&h=500&fit=crop", badge: "Sale", desc: "Portable BT speaker, deep bass, 8 hrs playtime, IPX5 water resistant.", url: "https://www.amazon.in/s?k=Portronics+SoundDrum" },
+      { id: 78, name: "Belkin 3-in-1 Wireless Charger", cat: "Accessories", price: 4999, old: 7999, rating: 4.3, reviews: 3200, img: "https://images.unsplash.com/photo-1625948515291-69613efd103f?w=500&h=500&fit=crop", badge: "New", desc: "Charge phone, watch & earbuds together, MagSafe compatible, premium build.", url: "https://www.amazon.in/s?k=Belkin+3-in-1+Wireless+Charger" },
+      { id: 79, name: "Wildcraft HypaShield Face Mask Pack", cat: "Accessories", price: 299, old: 599, rating: 4.0, reviews: 12000, img: "https://images.unsplash.com/photo-1584634731339-252c99894a23?w=500&h=500&fit=crop", badge: null, desc: "Reusable anti-pollution masks, washable, comfortable fit (pack of 3).", url: "https://www.amazon.in/s?k=Wildcraft+HypaShield" },
+      { id: 80, name: "Casio Digital Vintage Watch", cat: "Watches", price: 1695, old: 2195, rating: 4.5, reviews: 28000, img: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=500&h=500&fit=crop", badge: "Bestseller", desc: "Iconic digital Casio, water resistant, stopwatch, alarm, long battery life.", url: "https://www.amazon.in/s?k=Casio+Digital+Vintage+Watch" }
     ];
 
     let cart = [];
+    try { cart = JSON.parse(localStorage.getItem('yadu_cart') || '[]'); } catch(e) { cart = []; }
     let currentFilter = 'all';
     let searchQuery = '';
+
+    function saveCart() {
+      try { localStorage.setItem('yadu_cart', JSON.stringify(cart)); } catch(e) {}
+    }
 
     function formatPrice(n) { return '₹' + n.toLocaleString('en-IN'); }
     function getDiscount(p) { if (!p.old) return null; return Math.round(((p.old - p.price) / p.old) * 100); }
@@ -1191,33 +1289,45 @@
       });
     }
 
+    function updateProductCount(n) {
+      const el = document.getElementById('productCountLabel');
+      if (!el) return;
+      if (searchQuery) el.textContent = `Found ${n} product${n !== 1 ? 's' : ''} for “${searchQuery}”`;
+      else if (currentFilter !== 'all') el.textContent = `Showing ${n} ${currentFilter} product${n !== 1 ? 's' : ''}`;
+      else el.textContent = `Showing all ${n} products`;
+    }
+
     function renderProducts(list, containerId) {
       const container = document.getElementById(containerId);
+      if (containerId === 'productsGrid') updateProductCount(list.length);
       if (!list.length) {
-        container.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:2rem;">No products found. Try another search.</p>';
+        container.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:2rem;">No products found. Try another search or category.</p>';
         return;
       }
       container.innerHTML = list.map(p => {
         const disc = getDiscount(p);
         const badgeClass = p.badge === 'Sale' ? 'sale' : (p.badge === 'New' ? 'new' : '');
+        const productUrl = p.url || '#';
         return `
         <div class="product-card" data-id="${p.id}">
           <div class="product-img">
-            <img src="${p.img}" alt="${p.name}" loading="lazy" />
+            <a href="${productUrl}" target="_blank" rel="noopener noreferrer" title="Buy on official store">
+              <img src="${p.img}" alt="${p.name}" loading="lazy" />
+            </a>
             ${p.badge ? `<span class="product-badge ${badgeClass}">${p.badge}</span>` : ''}
-            <button class="wishlist-btn" onclick="toggleWishlist(this)" aria-label="Wishlist">♡</button>
-            <button class="quick-view-btn" onclick="openQuickView(${p.id})">Quick View</button>
+            <button class="wishlist-btn" onclick="event.stopPropagation(); toggleWishlist(this)" aria-label="Wishlist">♡</button>
+            <button class="quick-view-btn" onclick="event.stopPropagation(); openQuickView(${p.id})">Quick View</button>
           </div>
           <div class="product-info">
             <div class="category">${p.cat}</div>
-            <h3>${p.name}</h3>
+            <h3><a href="${productUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">${p.name}</a></h3>
             <div class="product-rating">★ ${p.rating} <span>(${p.reviews.toLocaleString('en-IN')})</span></div>
             <div class="product-footer">
               <div class="price-block">
                 <div class="price">${formatPrice(p.price)}${p.old ? ` <span class="old">${formatPrice(p.old)}</span>` : ''}</div>
                 ${disc ? `<div class="discount">${disc}% off</div>` : ''}
               </div>
-              <button class="add-cart" onclick="addToCart(${p.id})" title="Add to cart" aria-label="Add to cart">+</button>
+              <button class="add-cart" onclick="event.stopPropagation(); addToCart(${p.id})" title="Add to cart" aria-label="Add to cart">+</button>
             </div>
           </div>
         </div>`;
@@ -1226,8 +1336,9 @@
 
     function refreshProducts() { renderProducts(getFilteredProducts(), 'productsGrid'); }
 
-    renderProducts(products.slice(0, 8), 'productsGrid');
-    renderProducts(products.filter(p => p.badge === 'Bestseller' || p.badge === 'Hot').slice(0, 4), 'bestsellersGrid');
+    renderProducts(products, 'productsGrid');
+    renderProducts(products.filter(p => p.badge === 'Bestseller' || p.badge === 'Hot' || p.badge === 'Sale').slice(0, 16), 'bestsellersGrid');
+    updateCartUI();
 
     document.getElementById('filters').addEventListener('click', (e) => {
       if (!e.target.classList.contains('filter-btn')) return;
@@ -1257,35 +1368,40 @@
       if (!product) return;
       const existing = cart.find(i => i.id === id);
       if (existing) existing.qty++;
-      else cart.push({ ...product, qty: 1 });
+      else cart.push({ id: product.id, name: product.name, price: product.price, img: product.img, url: product.url, qty: 1 });
       updateCartUI();
       showToast('Added to cart ✓');
     }
 
     function updateCartUI() {
+      saveCart();
       const count = cart.reduce((s, i) => s + i.qty, 0);
-      document.getElementById('cartCount').textContent = count;
+      const cartCountEl = document.getElementById('cartCount');
+      if (cartCountEl) cartCountEl.textContent = count;
       const bottomBadge = document.getElementById('bottomCartCount');
-      if (count > 0) { bottomBadge.style.display = 'flex'; bottomBadge.textContent = count; }
-      else { bottomBadge.style.display = 'none'; }
+      if (bottomBadge) {
+        if (count > 0) { bottomBadge.style.display = 'flex'; bottomBadge.textContent = count; }
+        else { bottomBadge.style.display = 'none'; }
+      }
 
       const container = document.getElementById('cartItems');
+      if (!container) return;
       if (!cart.length) {
-        container.innerHTML = '<div class="cart-empty">Your cart is empty<br><small style="opacity:0.7">Add something beautiful</small></div>';
+        container.innerHTML = '<div class="cart-empty">Your cart is empty<br><small style="opacity:0.7">Add something beautiful — or browse products to buy on official stores</small></div>';
         document.getElementById('cartTotal').textContent = '₹0';
         return;
       }
       container.innerHTML = cart.map(item => `
         <div class="cart-item">
-          <img src="${item.img}" alt="${item.name}" />
+          <a href="${item.url || '#'}" target="_blank" rel="noopener noreferrer"><img src="${item.img}" alt="${item.name}" /></a>
           <div class="cart-item-info">
-            <h4>${item.name}</h4>
+            <h4><a href="${item.url || '#'}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">${item.name}</a></h4>
             <div class="price">${formatPrice(item.price)}</div>
             <div class="cart-item-qty">
-              <button onclick="changeQty(${item.id}, -1)">−</button>
+              <button type="button" onclick="changeQty(${item.id}, -1)">−</button>
               <span>${item.qty}</span>
-              <button onclick="changeQty(${item.id}, 1)">+</button>
-              <button onclick="removeFromCart(${item.id})" style="margin-left:auto;color:#f87171;border:none;background:none;cursor:pointer;font-size:0.8rem;">Remove</button>
+              <button type="button" onclick="changeQty(${item.id}, 1)">+</button>
+              <button type="button" onclick="removeFromCart(${item.id})" style="margin-left:auto;color:#f87171;border:none;background:none;cursor:pointer;font-size:0.8rem;">Remove</button>
             </div>
           </div>
         </div>`).join('');
@@ -1319,9 +1435,40 @@
       document.body.style.overflow = '';
     }
 
+    function setBottomNavActive(page) {
+      document.querySelectorAll('.bottom-nav-item').forEach(item => {
+        item.classList.toggle('active', item.dataset.page === page);
+      });
+    }
+
+    function goBottomNav(page) {
+      setBottomNavActive(page);
+      if (page === 'home') {
+        closeCart();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (page === 'shop') {
+        closeCart();
+        const el = document.getElementById('shop');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      } else if (page === 'cart') {
+        openCart();
+      } else if (page === 'orders') {
+        closeCart();
+        openModal('orders');
+      } else if (page === 'account') {
+        closeCart();
+        openModal('account');
+      }
+    }
+
     function checkout() {
       if (!cart.length) { showToast('Your cart is empty'); return; }
-      showToast('Proceeding to checkout... (demo)');
+      const lines = cart.map(i => `• ${i.name} × ${i.qty} = ${formatPrice(i.price * i.qty)}`);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const msg = `Namaste! I want to order from Yaduvanshi:\n\n${lines.join('\n')}\n\nTotal: ${formatPrice(total)}\n\nPlease confirm availability.`;
+      const wa = 'https://wa.me/917310166562?text=' + encodeURIComponent(msg);
+      window.open(wa, '_blank', 'noopener,noreferrer');
+      showToast('Opening WhatsApp to place order…');
       closeCart();
     }
 
@@ -1329,16 +1476,18 @@
       const p = products.find(x => x.id === id);
       if (!p) return;
       const disc = getDiscount(p);
+      const productUrl = p.url || '#';
       document.getElementById('quickviewContent').innerHTML = `
-        <div class="qv-img"><img src="${p.img}" alt="${p.name}" /></div>
+        <div class="qv-img"><a href="${productUrl}" target="_blank" rel="noopener noreferrer"><img src="${p.img}" alt="${p.name}" /></a></div>
         <div class="qv-info">
           <div class="category" style="font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;margin-bottom:0.35rem;">${p.cat}</div>
-          <h3>${p.name}</h3>
+          <h3><a href="${productUrl}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">${p.name}</a></h3>
           <div class="product-rating" style="margin:0.4rem 0;">★ ${p.rating} <span style="color:var(--text-muted);">(${p.reviews.toLocaleString('en-IN')} reviews)</span></div>
           <div class="price">${formatPrice(p.price)}${p.old ? ` <span class="old">${formatPrice(p.old)}</span>` : ''}</div>
           ${disc ? `<div class="discount" style="margin-bottom:0.6rem;">${disc}% off • You save ${formatPrice(p.old - p.price)}</div>` : ''}
           <p>${p.desc}</p>
-          <button class="btn btn-primary" style="width:100%;" onclick="addToCart(${p.id}); closeModal('quickview')">Add to Cart</button>
+          <a href="${productUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;margin-bottom:0.6rem;text-decoration:none;">Buy on Official Store →</a>
+          <button class="btn btn-ghost" style="width:100%;" onclick="addToCart(${p.id}); closeModal('quickview')">Add to Wishlist / Cart</button>
         </div>`;
       openModal('quickview');
     }
@@ -1406,9 +1555,14 @@
         const el = document.getElementById(id);
         if (el && window.scrollY >= el.offsetTop - 120) current = id;
       });
-      document.querySelectorAll('.bottom-nav-item').forEach(item => {
-        item.classList.toggle('active', item.dataset.page === current);
-      });
+      // Map categories section to shop in bottom nav
+      if (current === 'categories') current = 'shop';
+      // Don't override active state when cart/orders/account is open
+      const cartOpen = document.getElementById('cartDrawer').classList.contains('open');
+      const modalOpen = document.querySelector('.modal-overlay.show');
+      if (!cartOpen && !modalOpen) {
+        setBottomNavActive(current === 'home' ? 'home' : 'shop');
+      }
     });
 
     const hamburger = document.getElementById('hamburger');
